@@ -6,6 +6,14 @@
 <title>말랑말랑목장</title>
 <style>
   :root{
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --pad-t: max(6px, var(--sat));
+    --pad-r: max(12px, calc(var(--sar) + 8px));
+    --pad-b: max(8px, var(--sab));
+    --pad-l: max(10px, calc(var(--sal) + 8px));
     --glass: rgba(18,22,18,.78);
     --glass-hi: rgba(255,255,255,.18);
     --gold: #ffe066;
@@ -26,19 +34,32 @@
     background:#437528;color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   }
-  #wrap{position:fixed;inset:0;overflow:hidden;background:#4c8330}
+  #wrap{position:fixed;left:0;top:0;width:100vw;height:100dvh;overflow:hidden;background:#4c8330}
   @media (orientation:portrait){
-    #wrap{width:100vh;height:100vw;transform:rotate(90deg);transform-origin:top left;left:100vw;top:0}
+    :root{
+      --pad-t: max(6px, var(--sal));
+      --pad-r: max(12px, calc(var(--sat) + 8px));
+      --pad-b: max(8px, var(--sar));
+      --pad-l: max(10px, calc(var(--sab) + 6px));
+    }
+    #wrap{
+      width:100dvh;height:100vw;
+      transform:rotate(90deg);transform-origin:top left;
+      left:100vw;top:0;
+    }
   }
   #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 
   /* 상단 모던 글래스모피즘 HUD */
   #hud{
-    position:absolute;top:0;left:0;right:0;height:48px;
+    position:absolute;top:0;left:0;right:0;
+    height:calc(44px + var(--pad-t));
+    padding:var(--pad-t) var(--pad-r) 4px var(--pad-l);
     background:linear-gradient(180deg,rgba(14,19,14,.86),rgba(20,26,18,.72));
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;
-    font-weight:800;font-size:14px;z-index:12;
+    color:#fff;display:flex;align-items:center;gap:clamp(4px,1.1vw,10px);
+    font-weight:800;font-size:clamp(11px,1.6vw,14px);z-index:12;
+    overflow:hidden;min-width:0;
     border-bottom:1px solid rgba(255,255,255,.16);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
   }
@@ -70,7 +91,7 @@
   .more-btn:active{transform:scale(.93)}
 
   /* 우상단 선물 / 퀘스트 */
-  #topRight{position:absolute;top:56px;right:12px;display:flex;align-items:center;gap:10px;z-index:11}
+  #topRight{position:absolute;top:calc(52px + var(--pad-t));right:var(--pad-r);display:flex;align-items:center;gap:8px;z-index:11}
   .side-ic{
     position:relative;width:44px;height:44px;border-radius:14px;cursor:pointer;
     background:linear-gradient(180deg,rgba(255,251,240,.92),rgba(232,216,184,.88));
@@ -95,34 +116,39 @@
   /* 하단 글래스 내비게이션 */
   #bar{
     position:absolute;bottom:0;left:0;right:0;
-    display:flex;align-items:flex-end;gap:6px;padding:6px 10px 9px;
-    z-index:12;pointer-events:none;
+    display:flex;align-items:flex-end;gap:clamp(3px,0.7vw,6px);
+    padding:4px var(--pad-r) var(--pad-b) var(--pad-l);
+    z-index:12;pointer-events:none;max-width:100%;overflow:hidden;
   }
-  #bar .group{display:flex;align-items:center;gap:6px;pointer-events:auto}
-  #bar .sp{flex:1}
+  #bar .group{display:flex;align-items:center;gap:clamp(3px,0.6vw,6px);pointer-events:auto;min-width:0;flex-shrink:1}
+  #bar .sp{flex:1;min-width:2px}
   .nav-btn{
     position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
     background:linear-gradient(180deg,rgba(46,52,44,.88),rgba(20,24,18,.90));
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
     color:#fff;border:1.5px solid rgba(255,255,255,.22);
-    border-radius:14px;padding:4px 9px 3px;min-width:48px;height:50px;cursor:pointer;
-    font-size:10px;font-weight:800;line-height:1.15;gap:1px;
+    border-radius:12px;padding:3px clamp(4px,0.9vw,8px) 2px;
+    min-width:clamp(36px,5.6vw,48px);height:clamp(42px,6.8vh,50px);cursor:pointer;
+    font-size:clamp(8.5px,1.25vw,10px);font-weight:800;line-height:1.12;gap:1px;
+    white-space:nowrap;flex-shrink:1;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
     transition:transform .14s cubic-bezier(.3,1.5,.5,1), background .15s ease;
   }
-  .nav-btn .ico{font-size:19px;line-height:1.05}
+  .nav-btn .ico{font-size:clamp(15px,2.4vw,19px);line-height:1.05}
   .nav-btn:active{transform:scale(.91)}
   .nav-btn.active{background:linear-gradient(180deg,#ffdf55,#d99a00);color:#221600;border-color:#fff6c4}
   .nav-btn.gold-btn{
     background:linear-gradient(180deg,rgba(78,56,20,.92),rgba(34,24,8,.94));
-    border:2px solid #f5be22;color:#ffea96;min-width:60px;height:54px;
+    border:2px solid #f5be22;color:#ffea96;
+    min-width:clamp(44px,7vw,60px);height:clamp(44px,7.2vh,52px);
+    flex-shrink:0;
     box-shadow:inset 0 1px 0 rgba(255,236,158,.38);
   }
-  .nav-btn.circle{border-radius:50%;width:42px;min-width:42px;height:42px;padding:0;font-size:16px}
-  .nav-btn.circle.txt{font-size:11px}
+  .nav-btn.circle{border-radius:50%;width:clamp(32px,4.8vw,40px);min-width:clamp(32px,4.8vw,40px);height:clamp(32px,4.8vw,40px);padding:0;font-size:15px;flex-shrink:0}
+  .nav-btn.circle.txt{font-size:clamp(9px,1.2vw,11px)}
 
   #editBanner{
-    position:absolute;top:56px;left:50%;transform:translateX(-50%);
+    position:absolute;top:calc(54px + var(--pad-t));left:50%;transform:translateX(-50%);max-width:calc(100% - var(--pad-l) - var(--pad-r));overflow:hidden;text-overflow:ellipsis;
     background:rgba(20,28,16,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
     color:#ffe991;border:1.5px solid rgba(255,233,145,.55);border-radius:18px;
     padding:6px 15px;font-size:12px;font-weight:700;display:none;z-index:11;white-space:nowrap;
@@ -140,7 +166,7 @@
   #panel{
     position:absolute;inset:0;display:none;align-items:center;justify-content:center;
     background:rgba(12,18,12,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-    z-index:22;padding:54px 14px 68px;
+    z-index:22;padding:calc(52px + var(--pad-t)) var(--pad-r) calc(58px + var(--pad-b)) var(--pad-l);
   }
   .card{
     background:linear-gradient(180deg,var(--cream),var(--cream-card));
@@ -523,14 +549,24 @@ let cCache = new Map(), cZoom = -1, cEdit = null, staticOrder = [];
 let stableOpen = false, activeP = null, editSel = null;
 let dirty = true, lastT = performance.now(), lastIn = performance.now(), drag = null, pinch = null;
 
-const isPort = () => window.innerHeight > window.innerWidth;
+const getVP = () => {
+  const vv = window.visualViewport;
+  if (vv && vv.width > 0 && vv.height > 0) return { w: vv.width, h: vv.height, ox: vv.offsetLeft || 0, oy: vv.offsetTop || 0 };
+  return { w: window.innerWidth, h: window.innerHeight, ox: 0, oy: 0 };
+};
+const isPort = () => { const vp = getVP(); return vp.h > vp.w; };
 const cset = () => new Set(S.chunks);
 const owned = (tx, ty) => cset().has(Math.floor(tx / CHUNK) + "," + Math.floor(ty / CHUNK));
 const isBuildY = ty => (((Math.floor(ty) % CHUNK) + CHUNK) % CHUNK) < 11;
 const iso = (x, y) => [(x - y) * TILE_W / 2, (x + y) * TILE_H / 2];
 const toS = (x, y) => { const p = iso(x, y); return [p[0] * cam.z + W / 2 + cam.x, p[1] * cam.z + H * 0.14 + cam.y]; };
 const fromS = (px, py) => { const a = (px - W / 2 - cam.x) / cam.z, b = (py - H * 0.14 - cam.y) / cam.z; return [(b / (TILE_H / 2) + a / (TILE_W / 2)) / 2, (b / (TILE_H / 2) - a / (TILE_W / 2)) / 2]; };
-const cliToCv = (cx, cy) => { const r = cv.getBoundingClientRect(); return isPort() ? [cy * DPR, (window.innerWidth - cx) * DPR] : [(cx - r.left) * DPR, (cy - r.top) * DPR]; };
+const cliToCv = (cx, cy) => {
+  const vp = getVP();
+  if (vp.h > vp.w) return [(cy - vp.oy) * DPR, (vp.w - (cx - vp.ox)) * DPR];
+  const r = cv.getBoundingClientRect();
+  return [(cx - r.left) * DPR, (cy - r.top) * DPR];
+};
 const dltToCv = (dx, dy) => isPort() ? [dy * DPR, -dx * DPR] : [dx * DPR, dy * DPR];
 const reqDraw = () => { dirty = true; };
 const invCache = () => { cCache.clear(); cZoom = -1; };
@@ -564,9 +600,28 @@ function homeCam() {
 }
 function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  const vw = isPort() ? window.innerHeight : window.innerWidth, vh = isPort() ? window.innerWidth : window.innerHeight;
-  W = cv.width = Math.max(1, Math.floor(vw * DPR)); H = cv.height = Math.max(1, Math.floor(vh * DPR));
+  const vp = getVP(), port = vp.h > vp.w;
+  const wrap = document.getElementById("wrap");
+  if (port) {
+    wrap.style.left = (vp.ox + vp.w) + "px";
+    wrap.style.top = vp.oy + "px";
+    wrap.style.width = vp.h + "px";
+    wrap.style.height = vp.w + "px";
+    wrap.style.transform = "rotate(90deg)";
+    wrap.style.transformOrigin = "top left";
+  } else {
+    wrap.style.left = vp.ox + "px";
+    wrap.style.top = vp.oy + "px";
+    wrap.style.width = vp.w + "px";
+    wrap.style.height = vp.h + "px";
+    wrap.style.transform = "none";
+    wrap.style.transformOrigin = "top left";
+  }
+  const vw = port ? vp.h : vp.w, vh = port ? vp.w : vp.h;
+  W = cv.width = Math.max(1, Math.floor(vw * DPR));
+  H = cv.height = Math.max(1, Math.floor(vh * DPR));
   if (Math.abs(cam.x) < 1 && Math.abs(cam.y) < 1) homeCam();
+  else clampCam();
   invCache(); reqDraw();
 }
 
@@ -1338,7 +1393,11 @@ window.buyD = i => { const d = SHOP_DEC[i]; if (!d || S.gold < d.p) return toast
 rebuildStaticOrder();
 loadSprites();
 window.addEventListener("resize", resize);
-window.addEventListener("orientationchange", () => setTimeout(resize, 120));
+window.addEventListener("orientationchange", () => setTimeout(resize, 140));
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", resize);
+  window.visualViewport.addEventListener("scroll", resize);
+}
 offlineCatchup(); resize(); hud(); reqDraw(); requestAnimationFrame(loop);
 </script>
 </body>
