@@ -172,6 +172,32 @@
   .open-tag{font-size:9px;font-weight:900;padding:1px 6px;border-radius:8px;background:#2f8a4c;color:#fff}
   .city-road{height:12px;border-radius:6px;background:#7d786f;border-top:2px solid #57534c;border-bottom:2px solid #57534c;display:flex;align-items:center;justify-content:space-evenly}
   .city-dash{width:28px;height:2px;background:#f5e6b8;border-radius:2px}
+  #homeZoneScene{
+    position:absolute;inset:0;z-index:15;display:none;flex-direction:column;
+    background:#3d5e2f;
+    padding:calc(52px + var(--pad-t)) var(--pad-r) calc(14px + var(--pad-b)) var(--pad-l);
+    align-items:center;justify-content:center;
+  }
+  #homeZoneScene.show{display:flex}
+  .hz-frame{
+    position:relative;width:min(820px,100%);height:min(460px,calc(100% - 8px));
+    background:#e9dec4;border:4px solid #4a311c;border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .hz-stage{
+    position:relative;flex:1;overflow:hidden;
+    background:linear-gradient(180deg,#8fcef0 0%,#bfe6f7 32%,#8bc256 32%,#6ea342 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hz-stage svg{width:100%;height:100%;max-width:740px;display:block}
+  .hz-foot{
+    position:absolute;bottom:10px;left:10px;right:10px;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;z-index:3;
+  }
+  .hz-badge{
+    background:rgba(36,24,14,.86);color:#fff6dc;border:1.5px solid #c9a664;
+    border-radius:10px;padding:4px 10px;font-size:11px;font-weight:800;
+  }
   .hud-btn{
     width:30px;height:30px;padding:0;border-radius:10px;flex-shrink:0;cursor:pointer;
     display:inline-flex;align-items:center;justify-content:center;
@@ -381,6 +407,7 @@
   </div>
 
   <div id="topRight">
+    <button class="fab" id="homeZoneBtn" title="주인공 집 구역"><span class="svgi" data-i="home"></span><span>내 집</span></button>
     <button class="fab" id="invBtn"><span class="svgi" data-i="apple"></span><span id="invFabLbl">0/30</span></button>
     <button class="fab" id="missionBtn"><span class="svgi" data-i="quest"></span><span>미션</span><span class="dot" id="misDot" style="display:none">!</span></button>
     <button class="fab" id="giftTop"><span class="svgi" data-i="gift"></span><span>선물</span><span class="dot" id="giftDot">1</span></button>
@@ -478,6 +505,99 @@
         </svg>
         <button class="room-obj" id="bedBtn" style="left:11%;bottom:13%"><span class="svgi" data-i="bed"></span><span id="bedLbl">침대 · 잠자기</span></button>
         <button class="room-obj" id="fridgeBtn" style="right:15%;bottom:13%"><span class="svgi" data-i="fridge"></span><span id="fridgeLbl">냉장고 0/20</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="homeZoneScene">
+    <div class="hz-frame">
+      <div class="room-top">
+        <span>주인공 집 구역 · 목조주택 + 마당 (1블럭)</span>
+        <span id="hzTime">1년 1월 1일 08:00</span>
+        <button class="room-exit" id="exitHomeZoneBtn">목장으로 복귀</button>
+      </div>
+      <div class="hz-stage" id="hzStage">
+        <svg viewBox="0 0 680 390" preserveAspectRatio="xMidYMid meet" aria-label="목조주택과 마당 1블럭">
+          <ellipse cx="140" cy="145" rx="220" ry="48" fill="#7cb54e"/>
+          <ellipse cx="560" cy="148" rx="210" ry="44" fill="#75ad48"/>
+          <!-- 1블럭 (6x6 타일, 아이소메트릭 384x192px) 정사각형 마당 경계 -->
+          <polygon points="340,126 532,222 340,318 148,222" fill="#8cc456" stroke="#5c4324" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="340,136 516,222 340,308 164,222" fill="#98cf60"/>
+          <!-- 흙길 & 디딤돌 -->
+          <polygon points="340,262 390,287 352,310 302,285" fill="#d4b57e" stroke="#997a49" stroke-width="2"/>
+          <ellipse cx="348" cy="276" rx="14" ry="7" fill="#cbc2b2" stroke="#7d7466" stroke-width="1.6"/>
+          <ellipse cx="356" cy="291" rx="13" ry="6.5" fill="#d4cbc0" stroke="#7d7466" stroke-width="1.6"/>
+          <ellipse cx="332" cy="299" rx="12" ry="6" fill="#c7beb0" stroke="#7d7466" stroke-width="1.6"/>
+          <!-- 뒷 울타리 -->
+          <g stroke="#4f3319" stroke-width="2.2" stroke-linecap="round">
+            <line x1="148" y1="204" x2="340" y2="108" stroke="#9c6c3c" stroke-width="6"/>
+            <line x1="148" y1="216" x2="340" y2="120" stroke="#85582e" stroke-width="5"/>
+            <line x1="340" y1="108" x2="532" y2="204" stroke="#9c6c3c" stroke-width="6"/>
+            <line x1="340" y1="120" x2="532" y2="216" stroke="#85582e" stroke-width="5"/>
+            <rect x="144" y="196" width="8" height="28" rx="2" fill="#7a4e26"/>
+            <rect x="206" y="165" width="8" height="28" rx="2" fill="#7a4e26"/>
+            <rect x="270" y="133" width="8" height="28" rx="2" fill="#7a4e26"/>
+            <rect x="336" y="100" width="8" height="28" rx="2" fill="#7a4e26"/>
+            <rect x="402" y="133" width="8" height="28" rx="2" fill="#7a4e26"/>
+            <rect x="466" y="165" width="8" height="28" rx="2" fill="#7a4e26"/>
+            <rect x="528" y="196" width="8" height="28" rx="2" fill="#7a4e26"/>
+          </g>
+          <!-- 목조주택 본체 + 현관 데크 (탭하면 실내 진입!) -->
+          <g id="hzHouseTap" style="cursor:pointer">
+            <ellipse cx="332" cy="242" rx="108" ry="30" fill="rgba(26,42,14,0.28)"/>
+            <polygon points="242,208 326,250 424,202 340,160" fill="#8e8577" stroke="#474139" stroke-width="2.5"/>
+            <polygon points="242,208 326,250 326,262 242,220" fill="#7a7265" stroke="#474139" stroke-width="2"/>
+            <polygon points="326,250 424,202 424,214 326,262" fill="#686054" stroke="#474139" stroke-width="2"/>
+            <polygon points="242,208 326,250 326,174 242,132" fill="#c48a4f" stroke="#4f3218" stroke-width="2.5"/>
+            <g stroke="#946030" stroke-width="1.6">
+              <line x1="242" y1="152" x2="326" y2="194"/><line x1="242" y1="170" x2="326" y2="212"/><line x1="242" y1="188" x2="326" y2="230"/>
+            </g>
+            <polygon points="326,250 424,202 424,126 326,174" fill="#a8703b" stroke="#4f3218" stroke-width="2.5"/>
+            <g stroke="#7d4f26" stroke-width="1.6">
+              <line x1="326" y1="194" x2="424" y2="146"/><line x1="326" y1="212" x2="424" y2="164"/><line x1="326" y1="230" x2="424" y2="182"/>
+            </g>
+            <!-- 현관 데크/포치 -->
+            <polygon points="300,256 360,286 418,256 358,226" fill="#d49b5d" stroke="#57381b" stroke-width="2.2"/>
+            <polygon points="300,256 360,286 360,295 300,265" fill="#9c6b39" stroke="#4a2e14" stroke-width="2"/>
+            <polygon points="360,286 418,256 418,265 360,295" fill="#82572d" stroke="#4a2e14" stroke-width="2"/>
+            <rect x="314" y="198" width="8" height="58" fill="#7a4d24" stroke="#3c2510" stroke-width="1.6"/>
+            <rect x="396" y="190" width="8" height="62" fill="#7a4d24" stroke="#3c2510" stroke-width="1.6"/>
+            <path d="M352,248 L352,208 Q366,196 380,208 L380,234 Z" fill="#6b401e" stroke="#38200e" stroke-width="2.2"/>
+            <circle cx="373" cy="224" r="2.6" fill="#f0c858"/>
+            <polygon id="hzWinL" points="264,166 296,182 296,210 264,194" fill="#ffe599" stroke="#4d3218" stroke-width="2.5"/>
+            <line x1="280" y1="174" x2="280" y2="202" stroke="#4d3218" stroke-width="2"/>
+            <line x1="264" y1="180" x2="296" y2="196" stroke="#4d3218" stroke-width="2"/>
+            <polygon id="hzWinR" points="396,154 416,144 416,170 396,180" fill="#ffe599" stroke="#4d3218" stroke-width="2.2"/>
+            <rect x="274" y="64" width="22" height="44" rx="2" fill="#999184" stroke="#474139" stroke-width="2.2"/>
+            <rect x="270" y="60" width="30" height="8" rx="2" fill="#7d766a" stroke="#474139" stroke-width="2"/>
+            <polygon points="222,138 334,76 446,120 330,186" fill="#8f432e" stroke="#451f14" stroke-width="3" stroke-linejoin="round"/>
+            <polygon points="222,138 334,76 330,186" fill="#a85239" stroke="#451f14" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="334" y1="76" x2="330" y2="186" stroke="#f0c898" stroke-width="2.5"/>
+          </g>
+          <!-- 앞쪽 낮은 울타리 & 열린 대문 -->
+          <g stroke="#4f3319" stroke-width="2" stroke-linecap="round">
+            <line x1="148" y1="210" x2="282" y2="278" stroke="#9c6c3c" stroke-width="6"/>
+            <line x1="148" y1="222" x2="282" y2="290" stroke="#85582e" stroke-width="5"/>
+            <line x1="398" y1="278" x2="532" y2="210" stroke="#9c6c3c" stroke-width="6"/>
+            <line x1="398" y1="290" x2="532" y2="222" stroke="#85582e" stroke-width="5"/>
+            <rect x="212" y="232" width="8" height="28" rx="2" fill="#7a4e26"/>
+            <rect x="278" y="264" width="8" height="30" rx="2" fill="#7a4e26"/>
+            <rect x="394" y="264" width="8" height="30" rx="2" fill="#7a4e26"/>
+            <rect x="460" y="232" width="8" height="28" rx="2" fill="#7a4e26"/>
+          </g>
+          <!-- 화단 -->
+          <g>
+            <ellipse cx="222" cy="212" rx="22" ry="12" fill="#5da642" stroke="#2d591f" stroke-width="1.8"/>
+            <circle cx="212" cy="208" r="4" fill="#ff7aa2"/><circle cx="226" cy="205" r="3.6" fill="#ffe05c"/><circle cx="232" cy="214" r="3.5" fill="#fff8e6"/>
+            <ellipse cx="458" cy="214" rx="22" ry="12" fill="#5da642" stroke="#2d591f" stroke-width="1.8"/>
+            <circle cx="448" cy="210" r="3.8" fill="#ffe05c"/><circle cx="462" cy="207" r="4" fill="#ff7aa2"/><circle cx="470" cy="216" r="3.5" fill="#fff8e6"/>
+          </g>
+          <text x="340" y="348" text-anchor="middle" fill="#fff6dc" font-size="12" font-weight="900" stroke="#3a2410" stroke-width="3" paint-order="stroke">1블럭 (6×6 타일 · 384×192px) · 목조주택 + 마당</text>
+        </svg>
+        <div class="hz-foot">
+          <span class="hz-badge" id="hzInfo">냉장고 0/20 · 스태미나 100/100</span>
+          <button class="btn amber" id="hzEnterBtn">집 안으로 입장 (침대·냉장고)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -728,6 +848,11 @@ const displayName = h => `${h.personality} ‘${h.name}’`;
 // ===== 상수 & 건물/미션 =====
 const SAVE_KEY = "mallang-ranch-v1";
 const TILE_W = 64, TILE_H = 32, CHUNK = 24;
+// 상위 맵 단위: 1블럭 = 6×6 타일 (아이소메트릭 384×192px 정사각형 구획)
+const BLOCK_TILES = 6;
+const blockSizePx = () => ({ w: BLOCK_TILES * TILE_W, h: BLOCK_TILES * TILE_H });
+const blockToTile = (bx, by) => ({ x: bx * BLOCK_TILES, y: by * BLOCK_TILES });
+const tileToBlock = (tx, ty) => ({ bx: Math.floor(tx / BLOCK_TILES), by: Math.floor(ty / BLOCK_TILES) });
 const MAX_ENERGY = 30, ENERGY_MS = 300000, MAX_CARROT = 999, MAX_OFF_HRS = 12;
 const START_GAME_MINS = 8 * 60; // 1년 1월 1일 08:00
 const GAME_MINS_PER_REAL_SEC = 1; // 1 real min = 1 game hour, 24 real min = 1 game day
@@ -1181,7 +1306,7 @@ function defState() {
     lastAppleDropGm: START_GAME_MINS, lastDerbyMonthKey: "", lastRestGm: -999,
     stamina: STAM_MAX, fridge: { apple: 0 }, inHouse: false, lastLowStamToastGm: -999,
     bankBalance: 0, creditScore: 650, marketApplePrice: APPLE_PRICE, prevMarketApplePrice: APPLE_PRICE,
-    lastMarketDayIdx: 0, lastInterestMonthKey: "1-1", inCity: false
+    lastMarketDayIdx: 0, lastInterestMonthKey: "1-1", inCity: false, inHomeZone: false
   };
 }
 function recordDisc(h) {
@@ -1257,6 +1382,7 @@ function migrate(raw) {
   s.inHouse = false;
   s.lastLowStamToastGm = -999;
   s.inCity = false;
+  s.inHomeZone = false;
   s.bankBalance = Math.max(0, Math.floor(Number(s.bankBalance) || 0));
   s.creditScore = Number.isFinite(Number(s.creditScore)) ? clamp(Math.floor(Number(s.creditScore)), 0, 1000) : 650;
   s.marketApplePrice = Number.isFinite(Number(s.marketApplePrice)) ? clamp(Math.floor(Number(s.marketApplePrice)), MKT_MIN, MKT_MAX) : APPLE_PRICE;
@@ -1825,6 +1951,20 @@ function hud() {
   document.getElementById("stamVal").textContent = stV;
   document.getElementById("stamFill").style.width = stV + "%";
   document.getElementById("stamPill").classList.toggle("low", stV <= 20);
+  if (S.inHomeZone) {
+    document.getElementById("hzTime").textContent = fmtGameDate(S.gameMins);
+    document.getElementById("hzInfo").textContent = `냉장고 ${S.fridge.apple || 0}/${FRIDGE_CAP} · 스태미나 ${Math.round(S.stamina || 0)}/100`;
+    const hzh = gameDate(S.gameMins).hour;
+    const hzs = document.getElementById("hzStage");
+    if (hzs) hzs.style.background = (hzh >= 6 && hzh < 17)
+      ? "linear-gradient(180deg,#8fcef0 0%,#bfe6f7 32%,#8bc256 32%,#6ea342 100%)"
+      : (hzh >= 17 && hzh < 20)
+      ? "linear-gradient(180deg,#f0a36f 0%,#f5c592 32%,#7da84b 32%,#5d8237 100%)"
+      : "linear-gradient(180deg,#1f2d52 0%,#334978 32%,#436136 32%,#2f4726 100%)";
+    const wl = document.getElementById("hzWinL"), wr = document.getElementById("hzWinR");
+    const wc = (hzh >= 17 || hzh < 6) ? "#ffd866" : "#ffefb8";
+    if (wl) wl.setAttribute("fill", wc); if (wr) wr.setAttribute("fill", wc);
+  }
   if (S.inCity) {
     document.getElementById("cityTime").textContent = fmtGameDate(S.gameMins);
     const diff = (S.marketApplePrice || 18) - (S.prevMarketApplePrice || 18);
@@ -2174,6 +2314,7 @@ const rowH = (h, btn) => {
 window.enterHouse = () => {
   closePanel(); hideRing();
   S.inHouse = true;
+  document.getElementById("homeZoneScene").classList.remove("show");
   document.getElementById("houseScene").classList.add("show");
   sfx.ui(); hud();
 };
@@ -2181,9 +2322,26 @@ window.exitHouse = () => {
   closePanel();
   S.inHouse = false;
   document.getElementById("houseScene").classList.remove("show");
+  if (S.inHomeZone) document.getElementById("homeZoneScene").classList.add("show");
   sfx.ui(); hud(); reqDraw();
 };
 document.getElementById("exitHouseBtn").onclick = () => window.exitHouse();
+window.enterHomeZone = () => {
+  closePanel(); hideRing();
+  S.inCity = false; document.getElementById("cityScene").classList.remove("show");
+  S.inHouse = false; document.getElementById("houseScene").classList.remove("show");
+  S.inHomeZone = true; document.getElementById("homeZoneScene").classList.add("show");
+  sfx.ui(); hud();
+};
+window.exitHomeZone = () => {
+  closePanel();
+  S.inHomeZone = false; document.getElementById("homeZoneScene").classList.remove("show");
+  sfx.ui(); hud(); reqDraw();
+};
+document.getElementById("homeZoneBtn").onclick = () => window.enterHomeZone();
+document.getElementById("exitHomeZoneBtn").onclick = () => window.exitHomeZone();
+document.getElementById("hzEnterBtn").onclick = () => window.enterHouse();
+document.getElementById("hzHouseTap").onclick = () => window.enterHouse();
 document.getElementById("bedBtn").onclick = () => { sfx.ui(); openPanel("bed"); };
 document.getElementById("fridgeBtn").onclick = () => { sfx.ui(); openPanel("fridge"); };
 
